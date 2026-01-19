@@ -1,0 +1,1 @@
+ALTER TABLE "tickets" ALTER COLUMN "email_thread_id" DROP NOT NULL;

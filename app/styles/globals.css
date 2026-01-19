@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 142 84% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 142 84% 48%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 142 84% 48%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    /* Sidebar variables */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 10% 3.9%;
+    --sidebar-primary: 142 84% 48%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 210 40% 96.1%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 142 84% 48%;
+  }
+
+  .dark {
+    --background: 0 0% 7.1%; /* #121212 */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 9.4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 9.4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 84% 52%;
+    --primary-foreground: 142 84% 8%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 142 84% 52%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 142 84% 52%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    /* Sidebar variables */
+    --sidebar-background: 0 0% 7.1%; /* Same as main background */
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 142 84% 52%;
+    --sidebar-primary-foreground: 142 84% 8%;
+    --sidebar-accent: 0 0% 14.9%; /* Match accent color */
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 0 0% 14.9%; /* Match border color */
+    --sidebar-ring: 142 84% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Enhanced list styles for better nested list support */
+@layer utilities {
+  .list-circle {
+    list-style-type: circle;
+  }
+
+  .list-square {
+    list-style-type: square;
+  }
+
+  .list-lower-alpha {
+    list-style-type: lower-alpha;
+  }
+
+  .list-upper-alpha {
+    list-style-type: upper-alpha;
+  }
+
+  .list-lower-roman {
+    list-style-type: lower-roman;
+  }
+
+  .list-upper-roman {
+    list-style-type: upper-roman;
+  }
+}
+
+/* Ensure proper spacing and indentation for nested lists */
+.prose ul ul,
+.prose ol ol,
+.prose ul ol,
+.prose ol ul {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.5rem;
+}
+
+/* Code block styling overrides for dark mode */
+.dark .hljs {
+  background: rgb(17 24 39) !important; /* gray-900 */
+  color: rgb(243 244 246) !important; /* gray-100 */
+}
+
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-literal,
+.dark .hljs-section,
+.dark .hljs-link {
+  color: rgb(96 165 250) !important; /* blue-400 */
+}
+
+.dark .hljs-string {
+  color: rgb(34 197 94) !important; /* green-500 */
+}
+
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: rgb(156 163 175) !important; /* gray-400 */
+  font-style: italic;
+}
+
+.dark .hljs-number,
+.dark .hljs-regexp,
+.dark .hljs-literal {
+  color: rgb(251 146 60) !important; /* orange-400 */
+}
+
+.dark .hljs-function,
+.dark .hljs-title {
+  color: rgb(168 85 247) !important; /* purple-400 */
+}
+
+/* Clerk Components Custom Styling */
+@layer components {
+  /* Clerk form styling */
+  .cl-formButtonPrimary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-colors;
+  }
+
+  /* Clerk card styling */
+  .cl-card {
+    @apply border border-border bg-card text-card-foreground shadow-sm;
+  }
+
+  /* Clerk input styling */
+  .cl-formFieldInput {
+    @apply border border-input bg-background text-foreground focus:border-ring focus:ring-1 focus:ring-ring;
+  }
+
+  /* Clerk user button styling */
+  .cl-userButtonTrigger {
+    @apply hover:bg-accent transition-colors;
+  }
+
+  /* Clerk error styling */
+  .cl-formFieldErrorText {
+    @apply text-destructive text-sm;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "tickets" ADD COLUMN "close_reason" text;
